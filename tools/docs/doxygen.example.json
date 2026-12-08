@@ -20,23 +20,23 @@
       "implementation_unit": "<unit>",
       "doxygen_version": "REPLACE_WITH_EXACT_DOXYGEN_VERSION_OUTPUT",
       "doxyfile": "Doxyfile.example",
-      "doxygen_xml": "../../implementation/<unit>/artifacts/docs/doxygen/xml",
+      "doxygen_xml": "../../build/<unit>/artifacts/docs/doxygen/xml",
       "code_fence_language": "cpp",
       "parser_limitations": [
         "Record the qualified limitations established by the selected language capability fixture."
       ],
       "source_coverage": {
         "included": [
-          "implementation/<unit>/src/**"
+          "build/<unit>/src/**"
         ],
         "excluded": [
           {
-            "scope": "implementation/<unit>/src/internal/**",
+            "scope": "build/<unit>/src/internal/**",
             "reason": "Private implementation is outside this exported profile."
           }
         ]
       },
-      "inventory_evidence": "implementation/<unit>/artifacts/docs/exported-api.txt",
+      "inventory_evidence": "build/<unit>/artifacts/docs/exported-api.txt",
       "symbols": [
         {
           "key": "example-public-type",
