@@ -1,4 +1,4 @@
-# Implementation
+# Build
 
 This folder is the default implementation root. It contains repository-owned implementation units: independently understandable build, test, or packaging workspaces for code, schemas, migrations, customized images, or other source-controlled implementation assets.
 
@@ -13,7 +13,7 @@ Implementation units and C4 containers answer different questions. A unit owns r
 ## Typical shape
 
 ```text
-implementation/
+build/
   <unit>/
     src/          # optional, ecosystem dependent
     tests/        # optional developer-close tests

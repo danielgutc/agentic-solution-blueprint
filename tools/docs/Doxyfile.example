@@ -1,8 +1,8 @@
 # Adapt paths and language-specific extraction before using this template.
 PROJECT_NAME = "Project API"
-INPUT = ../../implementation/<unit>/src
+INPUT = ../../build/<unit>/src
 RECURSIVE = YES
-OUTPUT_DIRECTORY = ../../implementation/<unit>/artifacts/docs/doxygen
+OUTPUT_DIRECTORY = ../../build/<unit>/artifacts/docs/doxygen
 GENERATE_XML = YES
 XML_OUTPUT = xml
 GENERATE_HTML = NO

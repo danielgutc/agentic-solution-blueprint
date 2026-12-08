@@ -10,8 +10,8 @@ __pycache__/
 /artifacts/
 
 # Generated output owned by an implementation unit
-/implementation/artifacts/
-/implementation/**/artifacts/
+/build/artifacts/
+/build/**/artifacts/
 
 # Generated output owned by an assembled verification workspace
 /tests/artifacts/

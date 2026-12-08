@@ -34,7 +34,7 @@ The [lifecycle](./.blueprint/instructions/process/lifecycle.md) defines phase or
 - `.codex/` contains Codex working context.
 - `design/` contains enduring product, technical, design, and architecture documentation.
 - `design/code/` contains canonical generated API pages grouped by implementation unit and documentation profile; generated C4 code views link to these pages.
-- `implementation/` contains repository-owned implementation units once implementation is approved.
+- `build/` contains repository-owned implementation units once implementation is approved.
 - `deployment/` contains repository-owned deployment topology, environment composition, and infrastructure assets.
 - `tools/` contains repository utilities and developer automation.
 - `tests/` contains assembled cross-unit integration and end-to-end checks.
@@ -83,11 +83,11 @@ Add links to container and component pages as approved architecture creates them
 .codex/
 design/
   code/                   # generated unit/profile API reference when implementation exists
-implementation/
+build/
 deployment/
 tools/
 tests/
 artifacts/                 # generated and ignored
 ```
 
-Multiple independently owned workspaces normally live at `implementation/<unit>/`. A documented single-unit project can place its workspace directly in `implementation/`. Unit-local `src/`, `tests/`, `docs/`, and `artifacts/` directories are optional; use the structure native to the selected ecosystem and create directories only when they contain owned files.
+Multiple independently owned workspaces normally live at `build/<unit>/`. A documented single-unit project can place its workspace directly in `build/`. Unit-local `src/`, `tests/`, `docs/`, and `artifacts/` directories are optional; use the structure native to the selected ecosystem and create directories only when they contain owned files.
