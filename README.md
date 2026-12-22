@@ -34,11 +34,11 @@ The [lifecycle](./.blueprint/instructions/process/lifecycle.md) defines phase or
 - `.codex/` contains Codex working context.
 - `design/` contains enduring product, technical, design, and architecture documentation.
 - `design/code/` contains canonical generated API pages grouped by implementation unit and documentation profile; generated C4 code views link to these pages.
-- `build/` contains repository-owned implementation units once implementation is approved.
+- [`src/`](./src/README.md) contains production source for a single unit. Multiple units use `code/<unit>/` instead.
 - `deployment/` contains repository-owned deployment topology, environment composition, and infrastructure assets.
 - `tools/` contains repository utilities and developer automation.
-- `tests/` contains assembled cross-unit integration and end-to-end checks.
-- `artifacts/` is the ignored aggregate output location for packages, reports, and generated API documentation.
+- `tests/` contains developer tests for a single unit and assembled integration and end-to-end suites for either layout.
+- `artifacts/` holds ignored single-unit output and aggregate packages, reports, and generated API documentation.
 
 An implementation unit is a build, test, or packaging workspace. It is related to, but does not mechanically mirror, the C4 container model: a managed service might need no repository implementation, while an application and its embedded store can share one unit. Follow the [implementation workspace standard](./.blueprint/instructions/standards/implementation-layout.md) and record the project-specific mapping in [Tech](./design/foundation/tech.md).
 
@@ -83,11 +83,11 @@ Add links to container and component pages as approved architecture creates them
 .codex/
 design/
   code/                   # generated unit/profile API reference when implementation exists
-build/
+src/           # single unit; replace with code/<unit>/ for multiple workspaces
 deployment/
 tools/
 tests/
 artifacts/                 # generated and ignored
 ```
 
-Multiple independently owned workspaces normally live at `build/<unit>/`. A documented single-unit project can place its workspace directly in `build/`. Unit-local `src/`, `tests/`, `docs/`, and `artifacts/` directories are optional; use the structure native to the selected ecosystem and create directories only when they contain owned files.
+The default workspace is the repository root (`paths.implementation = "."`), not `src/`. For multiple independent units, set `paths.implementation = "code"` in the [path registry](./.blueprint/blueprint.toml). Each `code/<unit>/` then owns its toolchain, source, developer tests, and output. Follow the ecosystem's conventions within each workspace and preserve established layouts unless migration is requested.

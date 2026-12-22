@@ -22,8 +22,8 @@ Use implementation workspaces to contain repository-owned source, configuration,
 
 ## Placement rules
 
-- In a blueprint project, use `<implementation-root>/<unit>/` for multiple units. A documented single-unit project can use the implementation root directly.
-- A non-blueprint repository can retain an established root-level workspace. A blueprint consumer that places implementation at the repository root must explicitly change `paths.implementation` and document the exception.
+- For one approved unit, keep `paths.implementation = "."`. The repository root is the workspace. Put production source in `src/`, developer tests in `tests/`, and generated output in `artifacts/`. Do not add a `code/` wrapper.
+- For multiple independently owned units, set `paths.implementation = "code"` and use `code/<unit>/` for each workspace. Keep its source, developer tests, toolchain files, and generated output together. Adapt the source guide and tooling examples to those paths rather than retaining a separate root `src/`.
 - Name units for stable owned responsibilities, not a language, framework, IDE solution, or temporary delivery phase.
 - A unit can use ecosystem-native structure. When useful, prefer unit-local `src/`, `tests/`, `docs/`, and generated `artifacts/` directories plus the unit's solution, package, workspace, or build files.
 - Place toolchain configuration at the narrowest scope that intentionally governs all affected projects. Do not let one unit inherit another unit's SDK, dependency, analyzer, output, or formatting policy by accident.
@@ -44,7 +44,7 @@ Use implementation workspaces to contain repository-owned source, configuration,
 
 Check the layout against at least these cases when the convention changes:
 
-- one blueprint implementation unit using the implementation root directly
+- one repository-root workspace with production source in `src/` and developer tests beside it in `tests/`
 - two independent .NET services with different SDK or dependency policies
 - a mixed-language implementation unit with one owned lifecycle
 - an application with an embedded data store and a managed external data service
