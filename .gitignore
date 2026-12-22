@@ -6,12 +6,11 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Generated aggregate API sites, packages, and reports
+# Single-unit output and aggregate API sites, packages, and reports
 /artifacts/
 
-# Generated output owned by an implementation unit
-/build/artifacts/
-/build/**/artifacts/
+# Generated output in multi-unit workspaces
+/code/**/artifacts/
 
 # Generated output owned by an assembled verification workspace
 /tests/artifacts/

@@ -8,6 +8,8 @@ Schema version 1 remains executable for migration but is deprecated. It keeps it
 
 Copy [doxygen.example.json](doxygen.example.json) and adapt every placeholder. Paths for `repository_root`, each `doxyfile`, and each `doxygen_xml` directory are relative to the JSON file. Architecture, evidence, compatibility, and output paths are repository-relative. Doxygen runs from each Doxyfile's directory.
 
+The examples use a single root workspace. For multiple units, prefix `src/` and `artifacts/` with `code/<unit>/` in both the Doxyfile and JSON profile, preserving relative prefixes such as `../../`. For example, use `../../code/catalog/src` for Doxygen input and `code/catalog/src/**` for profile coverage.
+
 The top-level shape is:
 
 - `architecture.containers[]`: stable `id`, reader title, container `output_dir`, and existing human-authored `architecture_page`;
